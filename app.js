@@ -82,7 +82,7 @@ const store = new MongoDBStore({
 
 
 app.use(session({
-  secret: "samirairbnbsid",
+ secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
   store
