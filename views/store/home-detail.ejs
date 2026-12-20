@@ -42,7 +42,7 @@
           <h2 class="text-xl font-bold">About this place</h2>
           <p class="mt-3 whitespace-pre-line leading-relaxed text-gray-600"><%= home.description || 'The host has not added a description yet.' %></p>
 
-          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+         <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             <div class="rounded-2xl border border-gray-200 p-4"><p class="text-xs uppercase tracking-wide text-gray-500">Location</p><p class="mt-1 font-semibold"><%= home.location %></p></div>
             <div class="rounded-2xl border border-gray-200 p-4"><p class="text-xs uppercase tracking-wide text-gray-500">Rating</p><p class="mt-1 font-semibold"><%= home.rating %> / 5</p></div>
             <div class="rounded-2xl border border-gray-200 p-4"><p class="text-xs uppercase tracking-wide text-gray-500">Price</p><p class="mt-1 font-semibold">₹<%= Number(home.price).toLocaleString('en-IN') %> / night</p></div>

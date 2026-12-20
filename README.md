@@ -48,6 +48,21 @@ This application allows users to explore accommodation listings, manage properti
 4. Configure MongoDB connection and session secret.
 5. Start the application using npm start.
 
+
+## Application Screenshots
+
+### Homepage
+![Homepage](screenshots/home-list.png)
+
+### Signup
+![Signup](screenshots/signup-form.png)
+
+### Booking Management
+![Bookings](screenshots/bookings.png)
+
+### Add New Home
+![Add Home](screenshots/list-home.png)
+
 ## Environment Variables
 
 MONGO_URI=your_mongodb_connection_string
@@ -59,6 +74,8 @@ SESSION_SECRET=your_session_secret
 npm install
 
 npm start
+
+
 
 ## Author
 

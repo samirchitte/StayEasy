@@ -14,7 +14,7 @@
           <a href="/homes" class="btn-primary mt-5">Browse homes</a>
         </div>
       <% } else { %>
-        <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           <% favouriteHomes.forEach(home => { %>
             <%- include('../partials/home-card', { home, mode: 'store', redirectTo: '/favourites' }) %>
           <% }) %>
