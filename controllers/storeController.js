@@ -24,7 +24,7 @@ exports.getIndex = async (req, res, next) => {
     const favouriteIds = await getFavouriteIds(req);
     res.render("store/index", baseLocals(req, {
       registeredHomes, favouriteIds,
-      pageTitle: "airbnb | Find your next stay",
+      pageTitle: "StayEasy | Find your next stay",
       currentPage: "index",
     }));
   } catch (err) { next(err); }

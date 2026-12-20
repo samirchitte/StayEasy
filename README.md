@@ -1,6 +1,6 @@
-# Airbnb Full Stack Clone
+# StayEasy Full Stack Clone
 
-A full-stack accommodation booking web application inspired by Airbnb, built using Node.js, Express.js, MongoDB, EJS and Tailwind CSS.
+A full-stack accommodation booking web application StayEasy built using Node.js, Express.js, MongoDB, EJS and Tailwind CSS.
 
 ## Project Overview
 
