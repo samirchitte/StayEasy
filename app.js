@@ -5,11 +5,10 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 require('dotenv').config();
 
 
-// Core Module
 const path = require('path');
 const fs = require('fs');
 
-// External Module
+
 const express = require('express');
 const session = require('express-session');
 const multer = require('multer');
@@ -18,7 +17,6 @@ const MongoDBStore = require('connect-mongodb-session')(session);
 const { DB_PATH } = require("./config");
 
 
-//Local Module
 const storeRouter = require("./routes/storeRouter")
 const hostRouter = require("./routes/hostRouter")
 const authRouter = require("./routes/authRouter")
@@ -32,7 +30,7 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', 'views');
 
-// make sure the uploads folder exists
+
 const uploadDir = path.join(rootDir, 'uploads');
 fs.mkdirSync(uploadDir, { recursive: true });
 
@@ -129,15 +127,16 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
-mongoose.connect(DB_PATH).then(() => {
-  console.log('Connected to Mongo');
+mongoose.connect(DB_PATH)
+  .then(() => {
+    console.log('Connected to MongoDB');
 
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch(err => {
+    console.log('MongoDB connection error:', err);
   });
-
-}).catch(err => {
-  console.log('Error while connecting to Mongo: ', err);
-});

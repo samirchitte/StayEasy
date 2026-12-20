@@ -1,4 +1,4 @@
-// Route guards
+
 exports.requireLogin = (req, res, next) => {
   if (req.session.isLoggedIn) return next();
   res.redirect('/login');
@@ -16,7 +16,7 @@ exports.requireHost = (req, res, next) => {
   next();
 };
 
-// Only allow redirects to paths inside this site
+
 exports.safeRedirect = (target, fallback) =>
   typeof target === 'string' && target.startsWith('/') && !target.startsWith('//')
     ? target
