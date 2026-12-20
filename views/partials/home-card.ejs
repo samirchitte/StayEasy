@@ -1,0 +1,63 @@
+<%
+  /* expects: home, mode ('store' | 'host'), favouriteIds, redirectTo (optional) */
+  const _redirect = (typeof redirectTo !== 'undefined') ? redirectTo : '/homes';
+  const _favs = (typeof favouriteIds !== 'undefined') ? favouriteIds : [];
+  const _isFav = _favs.includes(home._id.toString());
+  const _isGuest = isLoggedIn && user && user.userType === 'guest';
+  const _placeholder = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%25' height='100%25' fill='%23f3f4f6'/><text x='50%25' y='50%25' fill='%239ca3af' font-family='sans-serif' font-size='28' text-anchor='middle' dominant-baseline='middle'>Photo unavailable</text></svg>";
+%>
+<article class="group">
+  <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 shadow-sm">
+    <a href="/homes/<%= home._id %>" class="block h-full w-full">
+      <img
+        src="<%= home.photoUrl || _placeholder %>"
+        alt="<%= home.houseName %>"
+        loading="lazy"
+        onerror="this.onerror=null;this.src=this.dataset.fallback;"
+        data-fallback="<%= _placeholder %>"
+        class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+    </a>
+
+    <% if (mode === 'store') { %>
+      <% if (_isGuest) { %>
+        <form action="<%= _isFav ? '/favourites/delete/' + home._id : '/favourites' %>" method="POST" class="absolute right-3 top-3">
+          <input type="hidden" name="id" value="<%= home._id %>" />
+          <input type="hidden" name="redirectTo" value="<%= _redirect %>" />
+          <button type="submit" aria-label="<%= _isFav ? 'Remove from favourites' : 'Add to favourites' %>"
+            class="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow transition hover:scale-110 hover:bg-white">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 <%= _isFav ? 'fill-brand stroke-brand' : 'fill-black/30 stroke-white' %>" stroke-width="2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.500 2.900 4.500 6.800 4.500c2 0 3.600 1 5.200 3 1.600-2 3.200-3 5.200-3 3.900 0 5.900 4 4.400 7.300C19.500 16.400 12 21 12 21z"/></svg>
+          </button>
+        </form>
+      <% } else if (!isLoggedIn) { %>
+        <a href="/login" aria-label="Log in to save" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow transition hover:scale-110 hover:bg-white">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 fill-black/30 stroke-white" stroke-width="2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.500 2.900 4.500 6.800 4.500c2 0 3.600 1 5.200 3 1.600-2 3.200-3 5.200-3 3.900 0 5.900 4 4.400 7.300C19.500 16.400 12 21 12 21z"/></svg>
+        </a>
+      <% } %>
+    <% } %>
+  </div>
+
+  <div class="mt-3">
+    <div class="flex items-start justify-between gap-3">
+      <h3 class="truncate text-base font-semibold"><a href="/homes/<%= home._id %>" class="hover:underline"><%= home.houseName %></a></h3>
+      <span class="flex shrink-0 items-center gap-1 text-sm font-medium">
+        <svg viewBox="0 0 24 24" class="h-4 w-4 fill-current text-amber-400"><path d="M12 2l3 6.900 7.500.7-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5 7.500-.7L12 2z"/></svg>
+        <%= home.rating %>
+      </span>
+    </div>
+    <p class="mt-0.5 flex items-center gap-1.5 truncate text-sm text-gray-500">
+      <i class="fas fa-location-dot text-xs"></i><%= home.location %>
+    </p>
+    <p class="mt-1 text-sm"><span class="text-base font-bold">₹<%= Number(home.price).toLocaleString('en-IN') %></span> <span class="text-gray-500">/ night</span></p>
+
+    <% if (mode === 'store') { %>
+      <a href="/homes/<%= home._id %>" class="btn-primary mt-3 w-full">View &amp; book</a>
+    <% } else if (mode === 'host') { %>
+      <div class="mt-3 flex gap-2">
+        <a href="/host/edit-home/<%= home._id %>?editing=true" class="btn-outline flex-1"><i class="fas fa-pen text-xs"></i> Edit</a>
+        <form action="/host/delete-home/<%= home._id %>" method="POST" class="flex-1" onsubmit="return confirm('Delete this home? Its bookings and favourites will be removed too.');">
+          <button type="submit" class="btn-danger w-full"><i class="fas fa-trash text-xs"></i> Delete</button>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</article>

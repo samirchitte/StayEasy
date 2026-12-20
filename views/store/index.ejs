@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen">
+    <%- include('../partials/nav') %>
+
+    <section class="bg-gradient-to-br from-brand-soft via-white to-white">
+      <div class="page py-14 text-center sm:py-20">
+        <p class="mb-3 inline-block rounded-full bg-white px-4 py-1 text-xs font-semibold uppercase tracking-wider text-brand shadow-sm">Stays you'll love</p>
+        <h1 class="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl">Find your next place to <span class="text-brand">stay</span></h1>
+        <p class="mx-auto mt-4 max-w-xl text-base text-gray-600 sm:text-lg">Browse handpicked homes, save your favourites and book your dates in a few clicks.</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="/homes" class="btn-primary px-7">Explore all homes</a>
+          <% if (!isLoggedIn) { %><a href="/signup" class="btn-outline px-7">Create account</a><% } %>
+        </div>
+      </div>
+    </section>
+
+    <main class="page mt-12">
+      <div class="mb-6 flex items-end justify-between">
+        <h2 class="card-title">Latest homes</h2>
+        <a href="/homes" class="text-sm font-semibold underline underline-offset-4 hover:text-brand">Show all (<%= registeredHomes.length %>)</a>
+      </div>
+
+      <% if (registeredHomes.length === 0) { %>
+        <div class="rounded-2xl border border-dashed border-gray-300 py-16 text-center text-gray-500">No homes have been added yet.</div>
+      <% } else { %>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+          <% registeredHomes.slice(0, 6).forEach(home => { %>
+            <%- include('../partials/home-card', { home, mode: 'store', redirectTo: '/' }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+
+    <%- include('../partials/footer') %>
+  </body>
+</html>

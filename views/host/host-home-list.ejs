@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen">
+    <%- include('../partials/nav') %>
+    <main class="page mt-10">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="card-title">Your homes</h1>
+          <p class="mt-1 text-gray-500"><%= registeredHomes.length %> listing<%= registeredHomes.length === 1 ? '' : 's' %></p>
+        </div>
+        <a href="/host/add-home" class="btn-primary"><i class="fas fa-plus text-xs"></i> Add a home</a>
+      </div>
+
+      <% if (registeredHomes.length === 0) { %>
+        <div class="rounded-2xl border border-dashed border-gray-300 py-16 text-center">
+          <p class="text-gray-500">You haven't listed any homes yet.</p>
+          <a href="/host/add-home" class="btn-primary mt-5">List your first home</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+          <% registeredHomes.forEach(home => { %>
+            <%- include('../partials/home-card', { home, mode: 'host' }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+  </body>
+</html>

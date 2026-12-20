@@ -1,0 +1,75 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen bg-gray-50">
+    <%- include('../partials/nav') %>
+    <main class="page mt-10 max-w-2xl">
+      <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-card sm:p-10">
+        <h1 class="card-title"><%= editing ? 'Edit your home' : 'List your home' %></h1>
+        <p class="mt-1 mb-8 text-gray-500"><%= editing ? 'Update the details guests see.' : 'Tell guests about your place.' %></p>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+          <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert"><%= error %></div>
+        <% } %>
+
+        <form action="/host/<%= editing ? 'edit-home' : 'add-home' %>" method="POST" enctype="multipart/form-data" class="space-y-5">
+          <input type="hidden" name="id" value="<%= editing ? home._id : '' %>" />
+
+          <div>
+            <label for="houseName" class="label">House name</label>
+            <input id="houseName" type="text" name="houseName" value="<%= editing ? home.houseName : '' %>" placeholder="e.g. Sunny Villa near the beach" class="field" required />
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label for="price" class="label">Price per night (₹)</label>
+              <input id="price" type="number" min="1" step="1" name="price" value="<%= editing ? home.price : '' %>" placeholder="2500" class="field" required />
+            </div>
+            <div>
+              <label for="rating" class="label">Rating (0–5)</label>
+              <input id="rating" type="number" min="0" max="5" step="0.1" name="rating" value="<%= editing ? home.rating : '' %>" placeholder="4.5" class="field" required />
+            </div>
+          </div>
+
+          <div>
+            <label for="location" class="label">Location</label>
+            <input id="location" type="text" name="location" value="<%= editing ? home.location : '' %>" placeholder="City, State" class="field" required />
+          </div>
+
+          <div>
+            <label class="label">Photo <span class="font-normal text-gray-400">(JPG or PNG, max 5 MB)</span></label>
+            <div class="overflow-hidden rounded-2xl border border-dashed border-gray-300 bg-gray-50">
+              <div id="previewWrap" class="<%= editing && home.photoUrl ? '' : 'hidden' %> aspect-[16/10] w-full bg-gray-100">
+                <img id="preview" src="<%= editing && home.photoUrl ? home.photoUrl : '' %>" alt="Photo preview" class="h-full w-full object-cover" />
+              </div>
+              <div class="p-4">
+                <input type="file" name="photo" id="photo" accept="image/jpg,image/jpeg,image/png"
+                  class="block w-full text-sm text-gray-600 file:mr-4 file:cursor-pointer file:rounded-lg file:border-0 file:bg-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-black" <%= editing ? '' : 'required' %> />
+                <% if (editing) { %><p class="mt-2 text-xs text-gray-500">Leave empty to keep the current photo.</p><% } %>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="description" class="label">Description</label>
+            <textarea id="description" name="description" rows="5" placeholder="Describe your home, the neighbourhood and what guests will love…" class="field"><%= editing ? home.description : '' %></textarea>
+          </div>
+
+          <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+            <a href="/host/host-home-list" class="btn-outline">Cancel</a>
+            <button type="submit" class="btn-primary px-8"><%= editing ? 'Update home' : 'Add home' %></button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script>
+      document.getElementById('photo').addEventListener('change', function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        document.getElementById('preview').src = URL.createObjectURL(file);
+        document.getElementById('previewWrap').classList.remove('hidden');
+      });
+    </script>
+    <%- include('../partials/footer') %>
+  </body>
+</html>

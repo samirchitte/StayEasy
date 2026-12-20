@@ -1,0 +1,71 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen">
+    <%- include('../partials/nav') %>
+    <%
+      const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      const todayUTC = new Date(); todayUTC.setUTCHours(0, 0, 0, 0);
+      const placeholder = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='100%25' height='100%25' fill='%23f3f4f6'/></svg>";
+    %>
+    <main class="page mt-10 max-w-3xl">
+      <div class="mb-8">
+        <h1 class="card-title">My bookings</h1>
+        <p class="mt-1 text-gray-500">Your upcoming and past trips</p>
+      </div>
+
+      <% if (justBooked) { %>
+        <div class="mb-6 flex items-center gap-3 rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800" role="status">
+          <i class="fas fa-circle-check text-lg"></i>
+          <span><strong>Booking confirmed!</strong> Your stay has been reserved.</span>
+        </div>
+      <% } %>
+
+      <% if (bookings.length === 0) { %>
+        <div class="rounded-2xl border border-dashed border-gray-300 py-16 text-center">
+          <p class="text-gray-500">No bookings yet — time to plan a trip!</p>
+          <a href="/homes" class="btn-primary mt-5">Find a home</a>
+        </div>
+      <% } else { %>
+        <ul class="space-y-5">
+          <% bookings.forEach(b => {
+               const cancelled = b.status === 'cancelled';
+               const past = new Date(b.checkOut) < todayUTC;
+               const label = cancelled ? 'Cancelled' : (past ? 'Completed' : 'Confirmed');
+               const badge = cancelled ? 'bg-red-50 text-red-700' : (past ? 'bg-gray-100 text-gray-600' : 'bg-green-50 text-green-700');
+          %>
+            <li class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm sm:flex-row <%= cancelled ? 'opacity-70' : '' %>">
+              <a href="/homes/<%= b.home._id %>" class="block aspect-[16/10] w-full shrink-0 bg-gray-100 sm:aspect-auto sm:w-56">
+                <img src="<%= b.home.photoUrl || placeholder %>" alt="<%= b.home.houseName %>" loading="lazy" class="h-full w-full object-cover"
+                     onerror="this.onerror=null;this.src=this.dataset.fallback;" data-fallback="<%= placeholder %>" />
+              </a>
+              <div class="flex flex-1 flex-col justify-between gap-4 p-5">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <h2 class="text-lg font-bold"><a href="/homes/<%= b.home._id %>" class="hover:underline"><%= b.home.houseName %></a></h2>
+                    <span class="rounded-full px-3 py-1 text-xs font-semibold <%= badge %>"><%= label %></span>
+                  </div>
+                  <p class="mt-1 text-sm text-gray-500"><i class="fas fa-location-dot mr-1"></i><%= b.home.location %></p>
+                  <dl class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+                    <div><dt class="text-xs uppercase tracking-wide text-gray-400">Check-in</dt><dd class="font-medium"><%= fmtDate(b.checkIn) %></dd></div>
+                    <div><dt class="text-xs uppercase tracking-wide text-gray-400">Check-out</dt><dd class="font-medium"><%= fmtDate(b.checkOut) %></dd></div>
+                    <div><dt class="text-xs uppercase tracking-wide text-gray-400">Guests</dt><dd class="font-medium"><%= b.guests %></dd></div>
+                    <div><dt class="text-xs uppercase tracking-wide text-gray-400">Nights</dt><dd class="font-medium"><%= b.nights %></dd></div>
+                  </dl>
+                </div>
+                <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                  <p class="text-sm text-gray-500">Total <span class="text-lg font-extrabold text-ink">₹<%= Number(b.totalPrice).toLocaleString('en-IN') %></span></p>
+                  <% if (!cancelled && !past) { %>
+                    <form action="/bookings/cancel/<%= b._id %>" method="POST" onsubmit="return confirm('Cancel this booking?');">
+                      <button type="submit" class="btn-danger px-4 py-2">Cancel booking</button>
+                    </form>
+                  <% } %>
+                </div>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+<%- include('partials/head') %>
+  </head>
+  <body class="min-h-screen">
+    <%- include('partials/nav') %>
+    <main class="page py-24 text-center">
+      <p class="text-7xl font-extrabold text-brand"><%= typeof heading !== 'undefined' ? '' : '404' %></p>
+      <h1 class="mt-2 text-3xl font-bold"><%= typeof heading !== 'undefined' ? heading : 'Page not found' %></h1>
+      <p class="mt-3 text-gray-500"><%= typeof message !== 'undefined' ? message : "We couldn't find the page you were looking for." %></p>
+      <a href="/" class="btn-primary mt-8">Back to home</a>
+    </main>
+  </body>
+</html>

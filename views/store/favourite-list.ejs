@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen">
+    <%- include('../partials/nav') %>
+    <main class="page mt-10">
+      <div class="mb-8">
+        <h1 class="card-title">Your favourites</h1>
+        <p class="mt-1 text-gray-500">Homes you've saved for later</p>
+      </div>
+
+      <% if (favouriteHomes.length === 0) { %>
+        <div class="rounded-2xl border border-dashed border-gray-300 py-16 text-center">
+          <p class="text-gray-500">You haven't saved any homes yet.</p>
+          <a href="/homes" class="btn-primary mt-5">Browse homes</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
+          <% favouriteHomes.forEach(home => { %>
+            <%- include('../partials/home-card', { home, mode: 'store', redirectTo: '/favourites' }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+  </body>
+</html>

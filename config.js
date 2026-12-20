@@ -1,0 +1,1 @@
+module.exports.DB_PATH = process.env.MONGO_URI;

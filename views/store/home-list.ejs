@@ -1,0 +1,23 @@
+<%- include('../partials/head') %>
+  </head>
+  <body class="min-h-screen">
+    <%- include('../partials/nav') %>
+    <main class="page mt-10">
+      <div class="mb-8">
+        <h1 class="card-title">All homes</h1>
+        <p class="mt-1 text-gray-500"><%= registeredHomes.length %> place<%= registeredHomes.length === 1 ? '' : 's' %> to stay</p>
+      </div>
+
+      <% if (registeredHomes.length === 0) { %>
+        <div class="rounded-2xl border border-dashed border-gray-300 py-16 text-center text-gray-500">No homes have been added yet.</div>
+      <% } else { %>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <% registeredHomes.forEach(home => { %>
+            <%- include('../partials/home-card', { home, mode: 'store', redirectTo: '/homes' }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </main>
+    <%- include('../partials/footer') %>
+  </body>
+</html>
