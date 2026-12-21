@@ -5,7 +5,6 @@ const { safeRedirect } = require("../middleware");
 
 const DAY = 24 * 60 * 60 * 1000;
 
-// ids of the homes the logged-in guest has favourited (for the heart icons)
 const getFavouriteIds = async (req) => {
   if (!req.session.user || req.session.user.userType !== "guest") return [];
   const user = await User.findById(req.session.user._id).select("favourites");
@@ -57,7 +56,7 @@ exports.getHomeDetails = async (req, res, next) => {
   } catch (err) { next(err); }
 };
 
-/* ---------------- Favourites ---------------- */
+
 
 exports.getFavouriteList = async (req, res, next) => {
   try {
@@ -127,7 +126,7 @@ exports.postBooking = async (req, res, next) => {
       }));
     };
 
-    // Bookings open from 1 Dec 2026, and never in the past (server's local date)
+
     const BOOKING_START = "2026-12-01";
     const pad = (n) => String(n).padStart(2, "0");
     const now = new Date();

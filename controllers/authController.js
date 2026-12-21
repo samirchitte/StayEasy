@@ -28,6 +28,7 @@ exports.postSignup = [
   check("firstName")
   .trim()
   .isLength({min: 2})
+  
   .withMessage("First Name should be atleast 2 characters long")
   .matches(/^[A-Za-z\s]+$/)
   .withMessage("First Name should contain only alphabets"),

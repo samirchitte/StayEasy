@@ -1,22 +1,11 @@
-const path = require("path");
-const fs = require("fs");
 const Home = require("../models/home");
-const rootDir = require("../utils/pathUtil");
+const { uploadImage, deleteImage } = require("../utils/cloudinary");
 
 const locals = (req, extra) => ({
   isLoggedIn: req.isLoggedIn,
   user: req.session.user,
   ...extra,
 });
-
-// delete an uploaded image safely (works for old "uploads\\x.png" values too)
-const removePhoto = (photo) => {
-  if (!photo) return;
-  const fileName = photo.replace(/\\/g, "/").split("/").pop();
-  fs.unlink(path.join(rootDir, "uploads", fileName), (err) => {
-    if (err) console.log("Could not delete image:", err.message);
-  });
-};
 
 exports.getAddHome = (req, res) => {
   res.render("host/edit-home", locals(req, {
@@ -63,14 +52,16 @@ exports.postAddHome = async (req, res, next) => {
         error: "Please choose a photo (JPG or PNG).",
       }));
     }
-    // FIX: store a clean web path, not req.file.path ("uploads\\file.png" on Windows)
+
+        const photoUrl = await uploadImage(req.file.buffer);
     await new Home({
       houseName, price, location, rating, description,
-      photo: "/uploads/" + req.file.filename,
+      photo: photoUrl,
     }).save();
     res.redirect("/host/host-home-list");
-  } catch (err) { next(err); }
+      } catch (err) { next(err); }
 };
+
 
 exports.postEditHome = async (req, res, next) => {
   try {
@@ -84,10 +75,10 @@ exports.postEditHome = async (req, res, next) => {
     home.rating = rating;
     home.description = description;
 
-    if (req.file) {
-      removePhoto(home.photo);
-      home.photo = "/uploads/" + req.file.filename;
-    }
+   if (req.file) {
+     await deleteImage(home.photo);
+       home.photo = await uploadImage(req.file.buffer);
+}
     await home.save();
     res.redirect("/host/host-home-list");
   } catch (err) { next(err); }
@@ -96,7 +87,7 @@ exports.postEditHome = async (req, res, next) => {
 exports.postDeleteHome = async (req, res, next) => {
   try {
     const home = await Home.findByIdAndDelete(req.params.homeId);
-    if (home) removePhoto(home.photo);
+   if (home) await deleteImage(home.photo);
     res.redirect("/host/host-home-list");
   } catch (err) { next(err); }
 };

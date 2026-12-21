@@ -31,26 +31,7 @@ app.set('view engine', 'ejs');
 app.set('views', 'views');
 
 
-const uploadDir = path.join(rootDir, 'uploads');
-fs.mkdirSync(uploadDir, { recursive: true });
-
-const randemString = (length) => {
-  const characters = 'qwertyuiopasdfghjklzxcvbnm';
-  let result = '';
-  for (let i = 0; i < length; i++) {
-    result += characters.charAt(Math.floor(Math.random() * characters.length));
-  }
-  return result;
-};
-
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => cb(null, uploadDir),
-  filename: (req, file, cb) => {
-    // FIX: no spaces / odd characters in stored file names
-    const ext = path.extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g, '');
-    cb(null, Date.now() + '-' + randemString(6) + ext);
-  }
-});
+const storage = multer.memoryStorage();
 
     const fileFilter = (req, file, cb) => {
   if (
@@ -67,13 +48,13 @@ const storage = multer.diskStorage({
 
 const multerOptions = {
   storage, fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 } // 5 MB
+  limits: { fileSize: 5 * 1024 * 1024 } 
 }    
 
 app.use(express.urlencoded({ extended: true }));
 app.use(multer(multerOptions).single('photo'));
 app.use(express.static(path.join(rootDir, 'public')));
-app.use('/uploads', express.static(path.join(rootDir, 'uploads')));
+
 
 const store = new MongoDBStore({
   uri: DB_PATH,
@@ -108,7 +89,7 @@ app.use((req, res, next) => {
 
 app.use(authRouter)
 app.use(storeRouter);
-app.use("/host", requireHost, hostRouter); // only logged-in hosts
+app.use("/host", requireHost, hostRouter); 
 
 
 
